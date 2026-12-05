@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PrivacyShield AI protects your personal information by detecting, masking, and encrypting sensitive data in documents.">
+    <title>PrivacyShield AI | Your Data. Your Control.</title>
+    <link rel="stylesheet" href="./style2.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🛡️</span> PrivacyShield <span>AI</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#workspace">Workspace</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+        </nav>
+
+        <a href="#workspace" class="nav-button">Get Started</a>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="pulse-dot"></span> YOUR PERSONAL AI PRIVACY LAYER
+                </div>
+
+                <h1>Your Data.<br>
+                    <span>Your Control.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Protect your personal information before sharing documents with AI. PrivacyShield AI detects sensitive data, masks it with clean tokens, and locks your original content with <strong>AES-256-GCM</strong> encryption so only you can unmask it later.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#workspace" class="primary-btn">
+                        Protect My Data
+                    </a>
+                    <a href="#how-it-works" class="secondary-btn">
+                        Learn How It Works
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKSPACE SECTION (MASK & UNMASK TABS) -->
+        <section class="upload-section" id="workspace">
+
+            <div class="section-heading">
+                <p class="tagline">DOCUMENT PROTECTION</p>
+                <h2>Secure &amp; Unmask Your Documents</h2>
+                <p>
+                    Upload your document to detect and mask sensitive information, or decrypt an encrypted <strong>.shield</strong> vault file.
+                </p>
+            </div>
+
+            <!-- MODE SWITCHER TABS -->
+            <div class="mode-tabs">
+                <button type="button" class="tab-btn active" id="tabMask">
+                    🔒 Mask &amp; Encrypt
+                </button>
+                <button type="button" class="tab-btn" id="tabUnmask">
+                    🔓 Unmask (.shield Vault)
+                </button>
+            </div>
+
+            <!-- PANEL 1: MASK & ENCRYPT -->
+            <div class="upload-card" id="maskPanel">
+                <div class="upload-icon">↥</div>
+                <h3>Upload Your Document</h3>
+                <p>
+                    Select a document from your device to begin scanning and masking.
+                </p>
+
+                <p class="supported-formats">
+                    Supported: TXT, PDF, DOCX, XLSX, XLS, CSV, JPG, JPEG, PNG, WEBP
+                </p>
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".txt,.csv,.pdf,.docx,.xlsx,.xls,.jpg,.jpeg,.png,.webp"
+                    hidden
+                >
+
+                <button
+                    class="upload-btn"
+                    id="chooseFileBtn"
+                    type="button">
+                    Choose File
+                </button>
+
+                <p id="fileInfo" class="file-info">
+                    No document selected
+                </p>
+
+                <!-- ENCRYPTION PASSWORD BOX -->
+                <div class="password-box">
+                    <label for="encryptPassword">
+                        🔑 Set Vault Password (Required to Unmask later)
+                    </label>
+                    <div class="password-input-wrap">
+                        <input
+                            type="password"
+                            id="encryptPassword"
+                            placeholder="Enter a secret passphrase..."
+                            autocomplete="new-password"
+                        >
+                        <button type="button" class="toggle-pass-btn" data-target="encryptPassword">Show</button>
+                    </div>
+                </div>
+
+                <button
+                    id="scanBtn"
+                    class="scan-btn"
+                    type="button"
+                    disabled>
+                    Scan, Mask &amp; Encrypt
+                </button>
+
+                <p class="privacy-note">
+                    ⚡ 100% Browser Processing — Your files never leave your device.
+                </p>
+            </div>
+
+            <!-- PANEL 2: UNMASK / DECRYPT -->
+            <div class="upload-card" id="unmaskPanel" hidden>
+                <div class="upload-icon unlock-icon">🔑</div>
+                <h3>Restore Original Document</h3>
+                <p>
+                    Upload your encrypted <strong>.shield</strong> vault file and enter your password to unmask your document.
+                </p>
+
+                <input
+                    type="file"
+                    id="shieldInput"
+                    accept=".shield,.json"
+                    hidden
+                >
+
+                <button
+                    class="upload-btn"
+                    id="chooseShieldBtn"
+                    type="button">
+                    Select .shield File
+                </button>
+
+                <p id="shieldFileInfo" class="file-info">
+                    No .shield vault file selected
+                </p>
+
+                <div class="password-box">
+                    <label for="decryptPassword">
+                        🔓 Enter Vault Password
+                    </label>
+                    <div class="password-input-wrap">
+                        <input
+                            type="password"
+                            id="decryptPassword"
+                            placeholder="Enter the password used during masking..."
+                        >
+                        <button type="button" class="toggle-pass-btn" data-target="decryptPassword">Show</button>
+                    </div>
+                </div>
+
+                <button
+                    id="unmaskBtn"
+                    class="scan-btn unlock-btn"
+                    type="button"
+                    disabled>
+                    Decrypt &amp; Unmask Document
+                </button>
+
+                <p id="unmaskError" class="error-note" hidden></p>
+            </div>
+
+        </section>
+
+        <!-- RESULTS SECTION -->
+        <section class="results-section" id="results" hidden>
+
+            <div class="section-heading">
+                <p class="tagline" id="resultsTagline">SCAN RESULTS</p>
+                <h2 id="resultsTitle">Your Privacy Report</h2>
+
+                <p id="scanSummary">
+                    Your document scan is complete.
+                </p>
+            </div>
+
+            <div class="results-card">
+
+                <div id="reportContainer">
+                    <h3>Detected Sensitive Information</h3>
+                    <div id="categoryReport"></div>
+                </div>
+
+                <div class="output-header">
+                    <h3 id="outputHeading">Masked Document</h3>
+                    <button id="copyBtn" class="copy-btn" type="button">Copy Text</button>
+                </div>
+
+                <textarea
+                    id="maskedOutput"
+                    rows="12"
+                    readonly
+                    placeholder="Your masked document will appear here..."></textarea>
+
+                <div class="action-buttons">
+                    <button
+                        id="downloadMaskedBtn"
+                        class="download-btn"
+                        type="button">
+                        Download Protected Document (.txt)
+                    </button>
+
+                    <button
+                        id="downloadShieldBtn"
+                        class="shield-btn"
+                        type="button"
+                        hidden>
+                        Download Encrypted Vault (.shield)
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+                <p class="tagline">WHY PRIVACYSHIELD AI?</p>
+                <h2>Privacy Made Smarter</h2>
+                <p>
+                    A simple way to add a privacy and encryption layer to your documents.
+                </p>
+            </div>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">⌕</div>
+                    <h3>Smart Detection</h3>
+                    <p>
+                        Identify personal information such as phone numbers, emails, Aadhaar, PAN, and card details.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">◈</div>
+                    <h3>Automatic Masking</h3>
+                    <p>
+                        Replace detected sensitive information with consistent privacy-friendly placeholders.
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>AES-256 Encryption Vault</h3>
+                    <p>
+                        Lock your original data with a secret password and unmask your document whenever needed.
+                    </p>
+                </div>
+                 </div>
+
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="how-section" id="how-it-works">
+
+            <div class="section-heading">
+                <p class="tagline">SIMPLE PROCESS</p>
+                <h2>How It Works</h2>
+            </div>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <span>01</span>
+                    <h3>Upload</h3>
+                    <p>Select your document or scanned image.</p>
+                </div>
+
+                <div class="step-card">
+                    <span>02</span>
+                    <h3>Detect &amp; Mask</h3>
+                    <p>Find and redact sensitive personal details.</p>
+                </div>
+
+                <div class="step-card">
+                    <span>03</span>
+                    <h3>Encrypt Vault</h3>
+                    <p>Lock original text with your password.</p>
+                </div>
+
+                <div class="step-card">
+                    <span>04</span>
+                    <h3>Share or Unmask</h3>
+                    <p>Share masked text safely or decrypt anytime.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>PrivacyShield <span>AI</span></h3>
+        <p>
+            Your privacy matters. Your data deserves protection.
+        </p>
+        <p class="copyright">
+            © 2026 PrivacyShield AI. Built for a safer digital future.
+        </p>
+    </footer>
+
+    <!-- DOCUMENT PROCESSING LIBRARIES -->
+    <script src="https://cloudflare.com" defer></script>
+    <script src="https://cloudflare.com" defer></script>
+    <script src="https://cloudflare.com" defer></script>
+    <script src="https://jsdelivr.net" defer></script>
+
+    <!-- YOUR JAVASCRIPT -->
+    <script src="./script2.js" defer></script>
+
+</body>
+</html>
+
