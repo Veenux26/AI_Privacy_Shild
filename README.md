@@ -6,7 +6,7 @@
 
 **PrivacyShield AI** is a zero-trust, 100% client-side document redaction and reversible encryption tool. It scans documents and images directly inside your browser to detect and mask sensitive Personally Identifiable Information (PII) before you share them with AI chatbots or LLMs—while locking your original document in an **AES-256-GCM** encrypted `.shield` vault so only you can unmask it later.
 
-🌐 **Live Demo:** [https://github.io](https://github.io)
+🌐 **Live Demo:**[https://veenux26.github.io/AI_Privacy_Shild/]
 
 ---
 
